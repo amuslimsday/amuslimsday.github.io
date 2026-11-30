@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Become a tester · A Muslim's Day</title>
+<meta name="description" content="Help bring A Muslim's Day, a free Muslim app with no ads and no account, to Google Play. Android testers wanted.">
+<meta property="og:title" content="Become a tester · A Muslim's Day">
+<meta property="og:description" content="Free Muslim app · No ads · No account. Android testers wanted for 14 days.">
+<meta property="og:image" content="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root{--navy:#0e1834;--navy2:#16244a;--gold:#e8b85c;--green:#0b6b3a;--text:#f4f1ea;--muted:#b9c0d4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
+       background:radial-gradient(120% 80% at 50% 0%,#24386e 0%,var(--navy) 55%,#070d1f 100%);
+       display:flex;align-items:center;justify-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom))}
+  main{width:100%;max-width:420px;text-align:center}
+  .icon{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+  h1{font-size:30px;line-height:1.15;margin:22px 0 8px;font-weight:800;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:16px;line-height:1.45}
+  .pills{display:flex;gap:8px;justify-content:center;margin:16px 0 26px;flex-wrap:wrap}
+  .pill{border:1px solid rgba(232,184,92,.55);color:var(--gold);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;letter-spacing:.04em}
+  .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:68px;border-radius:999px;
+       background:var(--green);color:#fff;text-decoration:none;font-size:21px;font-weight:800;letter-spacing:.02em;
+       box-shadow:0 8px 28px rgba(11,107,58,.45);border:2px solid rgba(255,255,255,.12)}
+  .btn:active{transform:scale(.98)}
+  .btn svg{flex:none}
+  .hint{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.5}
+  .hint b{color:var(--text)}
+  .steps{margin:28px 0 0;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px 18px 8px}
+  .step{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:15px;line-height:1.4}
+  .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .ios{margin-top:22px;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:999px;padding:8px 8px 8px 16px;font-size:14px;font-weight:700}
+  .soon{background:var(--gold);color:var(--navy);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+  .note{display:none;margin-top:16px;background:rgba(232,184,92,.12);border:1px solid rgba(232,184,92,.4);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;text-align:left}
+  .alt{display:block;margin-top:10px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="A Muslim's Day app icon">
+  <h1>Become a tester</h1>
+  <p class="sub">A Muslim's Day · free Android app for prayer times, the Qur'an and dhikr</p>
+  <div class="pills"><span class="pill">FREE</span><span class="pill">NO ADS</span><span class="pill">NO ACCOUNT</span></div>
+
+  <a id="join" class="btn" href="https://groups.google.com/g/amuslimsday-testers" rel="noopener">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    JOIN THE TESTERS
+  </a>
+  <p class="hint" id="hint">Opens in Chrome, where you are already signed in.<br>
+    Not opening? Tap <b>⋮</b> (top right) → <b>Open in browser</b>.</p>
+  <div class="note" id="iosnote">You are on an iPhone. The App Store version is coming soon, in sha Allah. Follow us so you don't miss it 🤍</div>
+
+  <div class="steps">
+    <div class="step"><span class="n">1</span><span>Tap the green button and choose <b>Join group</b>.</span></div>
+    <div class="step"><span class="n">2</span><span>Open the message <b>“How to become a tester”</b> and tap <b>Become a tester</b>.</span></div>
+    <div class="step"><span class="n">3</span><span>Install the app and keep it for <b>14 days</b>. Use the same Google account.</span></div>
+  </div>
+
+  <div class="ios">iPhone · App Store <span class="soon">COMING SOON</span></div>
+  <a class="alt" href="https://groups.google.com/g/amuslimsday-testers" rel="noopener">groups.google.com/g/amuslimsday-testers</a>
+</main>
+<script>
+(function(){
+  var url = "https://groups.google.com/g/amuslimsday-testers";
+  var ua = navigator.userAgent || "";
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua);
+  var btn = document.getElementById("join");
+  if (android) {
+    // Open the group page in Chrome (signed in) instead of the in-app browser.
+    btn.href = "intent://groups.google.com/g/amuslimsday-testers#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+  } else {
+    btn.target = "_blank";
+    document.getElementById("hint").style.display = "none";
+  }
+  if (ios) { document.getElementById("iosnote").style.display = "block"; }
+})();
+</script>
+</body>
+</html>
