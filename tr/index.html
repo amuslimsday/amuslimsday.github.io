@@ -4,63 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Test kullanıcısı ol · Müslümanın Bir Günü</title>
-<meta name="description" content="Ücretsiz, reklamsız ve üyeliksiz Müslüman uygulaması Müslümanın Bir Günü'nün Google Play'e çıkmasına destek olun. Android test kullanıcıları aranıyor.">
+<meta name="description" content="Ücretsiz, reklamsız ve üyeliksiz Müslüman uygulaması Müslümanın Bir Günü'nü test edin. Google Play'de Android, TestFlight'ta iPhone test kullanıcıları aranıyor.">
 <meta property="og:title" content="Test kullanıcısı ol · Müslümanın Bir Günü">
-<meta property="og:description" content="Ücretsiz Müslüman uygulaması · Reklamsız · Üyeliksiz. 14 gün için Android test kullanıcıları aranıyor.">
+<meta property="og:description" content="Ücretsiz Müslüman uygulaması · Reklamsız · Üyeliksiz. Android'de veya iPhone'da test edin.">
 <meta property="og:image" content="../icon.png">
 <link rel="icon" href="../icon.png">
 <style>
-  :root{--navy:#0e1834;--navy2:#16244a;--gold:#e8b85c;--green:#0b6b3a;--text:#f4f1ea;--muted:#b9c0d4}
+  :root{--navy:#0e1834;--gold:#e8b85c;--green:#0b6b3a;--blue:#0a84ff;--text:#f4f1ea;--muted:#b9c0d4}
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
-       background:radial-gradient(120% 80% at 50% 0%,#24386e 0%,var(--navy) 55%,#070d1f 100%);
-       display:flex;align-items:center;justify-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom))}
-  main{width:100%;max-width:420px;text-align:center}
-  .icon{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
-  h1{font-size:30px;line-height:1.15;margin:22px 0 8px;font-weight:800;letter-spacing:-.01em}
+  html{background:#070d1f}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);min-height:100vh;
+       background:radial-gradient(120% 80% at 50% 0%,#24386e 0%,var(--navy) 55%,#070d1f 100%) no-repeat;
+       padding:32px 18px calc(32px + env(safe-area-inset-bottom))}
+  main{max-width:440px;margin:0 auto;text-align:center}
+  .icon{width:104px;height:104px;border-radius:24px;box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+  h1{font-size:30px;line-height:1.15;margin:20px 0 8px;font-weight:800;letter-spacing:-.01em}
   .sub{color:var(--muted);font-size:16px;line-height:1.45}
-  .pills{display:flex;gap:8px;justify-content:center;margin:16px 0 26px;flex-wrap:wrap}
+  .pills{display:flex;gap:8px;justify-content:center;margin:16px 0 8px;flex-wrap:wrap}
   .pill{border:1px solid rgba(232,184,92,.55);color:var(--gold);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;letter-spacing:.04em}
-  .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:68px;border-radius:999px;
-       background:var(--green);color:#fff;text-decoration:none;font-size:21px;font-weight:800;letter-spacing:.02em;
-       box-shadow:0 8px 28px rgba(11,107,58,.45);border:2px solid rgba(255,255,255,.12)}
+  .cards{display:flex;flex-direction:column;gap:18px;margin-top:24px}
+  .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:22px 18px 16px;text-align:left}
+  .card.mine{border-color:rgba(232,184,92,.7);box-shadow:0 0 0 1px rgba(232,184,92,.35)}
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .head svg{flex:none}
+  .head h2{font-size:21px;font-weight:800}
+  .tag{margin-left:auto;font-size:12px;font-weight:800;color:var(--navy);background:var(--gold);border-radius:999px;padding:4px 10px;display:none}
+  .card.mine .tag{display:inline-block}
+  .what{color:var(--muted);font-size:14px;line-height:1.45;margin-bottom:16px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:62px;border-radius:999px;color:#fff;
+       text-decoration:none;font-size:19px;font-weight:800;letter-spacing:.02em;border:2px solid rgba(255,255,255,.12)}
   .btn:active{transform:scale(.98)}
-  .btn svg{flex:none}
-  .hint{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.5}
+  .and .btn{background:var(--green);box-shadow:0 8px 28px rgba(11,107,58,.45)}
+  .ios .btn{background:var(--blue);box-shadow:0 8px 28px rgba(10,132,255,.4)}
+  .hint{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.5;text-align:center}
   .hint b{color:var(--text)}
-  .steps{margin:28px 0 0;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px 18px 8px}
-  .step{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:15px;line-height:1.4}
+  .steps{margin-top:16px}
+  .step{display:flex;gap:12px;align-items:flex-start;margin-bottom:11px;font-size:15px;line-height:1.4}
   .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
-  .ios{margin-top:22px;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:999px;padding:8px 8px 8px 16px;font-size:14px;font-weight:700}
-  .soon{background:var(--gold);color:var(--navy);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
-  .note{display:none;margin-top:16px;background:rgba(232,184,92,.12);border:1px solid rgba(232,184,92,.4);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;text-align:left}
-  .alt{display:block;margin-top:10px;color:var(--muted);font-size:13px}
+  .alt{display:block;margin-top:6px;color:var(--muted);font-size:13px;text-align:center;word-break:break-all}
+  .foot{margin-top:22px;color:var(--muted);font-size:13px}
+  .foot a{color:var(--gold)}
 </style>
 </head>
 <body>
 <main>
   <img class="icon" src="../icon.png" alt="Müslümanın Bir Günü uygulama simgesi">
   <h1>Test kullanıcısı ol</h1>
-  <p class="sub">Müslümanın Bir Günü · namaz vakitleri, Kur'an ve zikir için ücretsiz Android uygulaması</p>
+  <p class="sub">Müslümanın Bir Günü · namaz vakitleri, Kur'an ve zikir için ücretsiz uygulama</p>
   <div class="pills"><span class="pill">ÜCRETSİZ</span><span class="pill">REKLAMSIZ</span><span class="pill">ÜYELİKSİZ</span></div>
 
-  <a id="join" class="btn" href="https://groups.google.com/g/amuslimsday-testers" rel="noopener">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-    TESTE KATIL
-  </a>
-  <p class="hint" id="hint">Google hesabınızın açık olduğu Chrome'da açılır.<br>
-    Açılmıyorsa sağ üstteki <b>⋮</b> → <b>Tarayıcıda aç</b> seçeneğine dokunun.</p>
-  <div class="note" id="iosnote">iPhone kullanıyorsunuz. iPhone sürümünü TestFlight ile deneyebilirsiniz: önce App Store'dan <b>TestFlight</b>'ı indirin, sonra <a href="https://testflight.apple.com/join/v4Br7S4a" style="color:var(--gold)">bu bağlantıya</a> dokunun 🤍</div>
+  <div class="cards" id="cards">
+    <section class="card and" id="android">
+      <div class="head">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#3ddc84" aria-hidden="true"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84 1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48A5.84 5.84 0 0 0 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31A5.983 5.983 0 0 0 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>
+        <h2>Android</h2><span class="tag">TELEFONUNUZ</span>
+      </div>
+      <p class="what">Google Play kapalı testi. Önce test grubumuza katılın, sonra uygulamayı Google Play'den yükleyin.</p>
+      <a id="join" class="btn" href="https://groups.google.com/g/amuslimsday-testers" rel="noopener">ANDROID TESTİNE KATIL</a>
+      <p class="hint" id="hint">Google hesabınızın açık olduğu Chrome'da açılır.<br>
+        Açılmıyorsa sağ üstteki <b>⋮</b> → <b>Tarayıcıda aç</b> seçeneğine dokunun.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><span>Yeşil düğmeye dokunun ve <b>Gruba katıl</b> seçeneğini seçin.</span></div>
+        <div class="step"><span class="n">2</span><span>Gruptaki <b>“How to become a tester”</b> mesajını açın ve <b>Become a tester</b> bağlantısına dokunun.</span></div>
+        <div class="step"><span class="n">3</span><span>Uygulamayı Google Play'den yükleyin ve <b>14 gün</b> silmeyin. Gruba katıldığınız Google hesabını kullanın.</span></div>
+      </div>
+      <a class="alt" href="https://groups.google.com/g/amuslimsday-testers" rel="noopener">groups.google.com/g/amuslimsday-testers</a>
+    </section>
 
-  <div class="steps">
-    <div class="step"><span class="n">1</span><span>Yeşil düğmeye dokunun ve <b>Gruba katıl</b> seçeneğini seçin.</span></div>
-    <div class="step"><span class="n">2</span><span>Gruptaki <b>“How to become a tester”</b> mesajını açın ve <b>Become a tester</b> bağlantısına dokunun.</span></div>
-    <div class="step"><span class="n">3</span><span>Uygulamayı Google Play'den yükleyin ve <b>14 gün</b> silmeyin. Gruba katıldığınız Google hesabıyla aynı hesabı kullanın.</span></div>
+    <section class="card ios" id="iphone">
+      <div class="head">
+        <svg width="28" height="30" viewBox="0 0 24 24" fill="#f4f1ea" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.64zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+        <h2>iPhone</h2><span class="tag">TELEFONUNUZ</span>
+      </div>
+      <p class="what">TestFlight beta. Apple'ın ücretsiz test uygulaması iPhone sürümünü sizin için yükler.</p>
+      <a class="btn" href="https://testflight.apple.com/join/v4Br7S4a" rel="noopener">iPHONE TESTİNE KATIL</a>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><span>App Store'dan <b>TestFlight</b>'ı indirin (Apple'ın ücretsiz uygulaması).</span></div>
+        <div class="step"><span class="n">2</span><span>iPhone'unuzda mavi düğmeye dokunun.</span></div>
+        <div class="step"><span class="n">3</span><span>Önce <b>Kabul Et</b>, sonra <b>Yükle</b> deyin. Hataları ekran görüntüsüyle TestFlight'tan bildirebilirsiniz.</span></div>
+      </div>
+      <a class="alt" href="https://testflight.apple.com/join/v4Br7S4a" rel="noopener">testflight.apple.com/join/v4Br7S4a</a>
+    </section>
   </div>
 
-  <a class="ios" href="https://testflight.apple.com/join/v4Br7S4a" rel="noopener" style="color:var(--text);text-decoration:none">iPhone · TestFlight <span class="soon">TESTE KATIL</span></a>
-  <a class="alt" href="https://groups.google.com/g/amuslimsday-testers" rel="noopener">groups.google.com/g/amuslimsday-testers</a>
+  <p class="foot">English: <a href="../">amuslimsday.github.io</a></p>
 </main>
 <script>
 (function(){
@@ -72,11 +99,17 @@
   if (android) {
     // Open the group page in Chrome (signed in) instead of the in-app browser.
     btn.href = "intent://groups.google.com/g/amuslimsday-testers#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+    document.getElementById("android").classList.add("mine");
   } else {
     btn.target = "_blank";
     document.getElementById("hint").style.display = "none";
   }
-  if (ios) { document.getElementById("iosnote").style.display = "block"; }
+  if (ios) {
+    // iPhone visitors see their section first.
+    var c = document.getElementById("cards"), i = document.getElementById("iphone");
+    c.insertBefore(i, c.firstChild);
+    i.classList.add("mine");
+  }
 })();
 </script>
 </body>
